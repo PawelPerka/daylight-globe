@@ -1,0 +1,13 @@
+{
+  "name": "daylight-globe",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "build-data": "node scripts/build-data.cjs"
+  },
+  "devDependencies": {
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3"
+  }
+}

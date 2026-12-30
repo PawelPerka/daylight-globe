@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daylight globe</title>
+<meta name="claude:search" content="An interactive 3D globe of the world with glowing country outlines and live night shading. Pick any point to pin it with its coordinates, today's sunrise and sunset times, highest sun angle, length of day and the nearest large city, then drag through a chart of day length and daily change for a year either side of today. Dark, futuristic, one-screen control panel in petrol and lime. Also: daylight map, day length chart, sunrise and sunset calculator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Pick a point on the globe to see how long the day is there, and how it changes through the year.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="stage">
+  <div id="info">
+    <h1>How long is the day?</h1>
+    <p id="hint">Pick a point on the globe. Drag to turn it. The bright line is where the sun is rising or setting now.</p>
+    <dl id="facts"></dl>
+  </div>
+  <div id="globe">
+    <canvas id="map" tabindex="0" role="application" aria-label="Globe. Arrow keys turn it, plus and minus zoom, Enter picks the point in the centre."></canvas>
+  </div>
+  <div id="pin" hidden aria-live="polite">
+    <strong id="pinLen"></strong>
+    <b id="pinPlace"></b>
+    <span id="sunTimes"></span>
+    <span id="sunHigh"></span>
+    <span id="sunZone"></span>
+    <span id="pinPos"></span>
+    <span id="pinCity"></span>
+  </div>
+  <div id="tools">
+    <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+    <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+    <button id="aboutBtn" type="button" popovertarget="about">About</button>
+  </div>
+  <svg id="leader" aria-hidden="true"><path></path></svg>
+</section>
+
+<section id="days">
+  <div id="empty"><p>The day length chart opens here when you pick a point.</p></div>
+  <div id="result" hidden>
+    <div id="bar">
+      <h2>Length of day, hours</h2>
+      <div id="nav">
+        <button id="back" type="button" aria-label="Earlier">←</button>
+        <button id="now" type="button">Today</button>
+        <button id="fwd" type="button" aria-label="Later">→</button>
+        <button id="tableBtn" type="button" popovertarget="table">Table</button>
+      </div>
+    </div>
+    <div id="chart">
+      <svg id="axis" aria-hidden="true"></svg>
+      <div id="scroller" tabindex="0" role="group" aria-label="Day length chart, a year before and after today. Drag to move through time. Left and right arrow keys step through the days.">
+        <svg id="plot" aria-hidden="true"></svg>
+      </div>
+      <h2 id="deltaTitle">Change from the day before, <span id="unit">minutes</span> <span id="key"><i class="gain"></i>longer <i class="loss"></i>shorter</span></h2>
+      <div id="tip" hidden role="status"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="about" popover>
+  <h2>About the numbers</h2>
+  <p>The dark side of the globe is in night right now. The bright line is where the sun is rising or setting.</p>
+  <p>Day length runs from sunrise to sunset: the moments the sun's upper edge touches a flat, sea-level horizon, with average bending of light by the air. Hills and weather can shift what you see by a few minutes.</p>
+  <p>The solid white line is the equator. The dashed ones are the tropics and the polar circles; zoom in to see their names.</p>
+  <p>Highest sun is the angle of the sun's centre above a flat horizon at its highest moment today. 90° is straight overhead.</p>
+  <p>Sunrise and sunset are in the local time of the place you pick, with its summer time on the dates it applies. In countries with several time zones, the zone is approximate close to the line between them. The chart and table give times for any day.</p>
+  <p>Large cities have about 250,000 people or more. Where a country has none, its largest city is shown. Outlines and cities come from Natural Earth and are simplified, so borders are approximate.</p>
+  <p>This page asks for nothing and stores nothing. It sets no cookies and never requests your location. Everything is calculated in your browser.</p>
+  <button type="button" popovertarget="about" popovertargetaction="hide">Close</button>
+</div>
+<div id="table" popover>
+  <h2>Week by week</h2>
+  <div class="scroll"><table><thead><tr><th>Date</th><th>Sunrise</th><th>Sunset</th><th>Day length</th><th>Daily change</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <button type="button" popovertarget="table" popovertargetaction="hide">Close</button>
+</div>
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="data/world.js"></script>
+<script src="data/cities.js"></script>
+<script src="data/zones.js"></script>
+<script src="lib/tz-lookup.js"></script>
+<script src="sun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
